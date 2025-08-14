@@ -305,6 +305,8 @@ export class DrizzleStorage implements IStorage {
           download_fetched_at DATETIME,
           error TEXT,
           scraped_at DATETIME,
+          folder_video_count INTEGER DEFAULT 0,
+          folder_image_count INTEGER DEFAULT 0,
           created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
           updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )`,

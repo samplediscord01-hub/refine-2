@@ -129,6 +129,7 @@ export async function registerRoutes(app: Express, storage: IStorage): Promise<S
       if (error instanceof z.ZodError) {
         return res.status(400).json({ error: "Invalid data", details: error.errors });
       }
+      console.error("Error creating media items:", error);
       res.status(500).json({ error: "Failed to create media items" });
     }
   });

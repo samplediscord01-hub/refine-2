@@ -19,7 +19,6 @@ describe('API Routes', () => {
 
   afterAll(async () => {
     await stopServer();
-    process.exit(0); // Use this only if vitest hangs
   });
 
   it('should respond to /health with OK', async () => {

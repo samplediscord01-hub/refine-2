@@ -67,8 +67,14 @@ const startServer = () => {
 async function createWindow() {
   // Start server first
   try {
-    await startServer();
-    console.log('Server started successfully on port:', serverInfo.port);
+    // In production, start the server from here.
+    // In development, the server is started by `concurrently` in `npm run dev`.
+    if (process.env.NODE_ENV !== 'development') {
+      await startServer();
+      console.log('Server started successfully on port:', serverInfo.port);
+    } else {
+      console.log('Development mode: server is managed externally.');
+    }
     
     // Wait for server to be ready
     await healthCheck(serverInfo.port);
